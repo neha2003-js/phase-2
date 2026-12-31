@@ -1,0 +1,4 @@
+My First Git Practice
+
+I have successfully connected GitHub with VS Code.
+I have created my first Git branch.

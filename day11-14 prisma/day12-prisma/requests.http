@@ -1,0 +1,15 @@
+GET http://localhost:3000/health
+###
+GET http://localhost:3000/tickets
+###
+POST http://localhost:3000/tickets
+Content-Type: application/json
+
+{ "customerId": 1, "categoryId": 1, "title": "Printer broken", "priority": "low" }
+###
+PATCH http://localhost:3000/tickets/1
+Content-Type: application/json
+
+{ "status": "resolved" }
+###
+DELETE http://localhost:3000/tickets/2

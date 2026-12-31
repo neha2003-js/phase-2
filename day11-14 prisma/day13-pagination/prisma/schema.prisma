@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model User {
+  id          Int             @id @default(autoincrement())
+  fullName    String
+  email       String          @unique
+  role        String
+  assignments Assignment[]
+  comments    Comment[]
+  changes     StatusHistory[]
+}
+model Customer {
+  id      Int      @id @default(autoincrement())
+  name    String
+  email   String   @unique
+  tickets Ticket[]
+}
+model Category {
+  id      Int      @id @default(autoincrement())
+  name    String   @unique
+  tickets Ticket[]
+}
+model Ticket {
+  id          Int             @id @default(autoincrement())
+  customerId  Int
+  categoryId  Int
+  title       String
+  priority    String
+  status      String          @default("open")
+  createdAt   DateTime        @default(now())
+  resolvedAt  DateTime?
+  customer    Customer        @relation(fields: [customerId], references: [id])
+  category    Category        @relation(fields: [categoryId], references: [id])
+  assignments Assignment[]
+  comments    Comment[]
+  history     StatusHistory[]
+  labels      Label[]
+  @@index([status, createdAt])
+}
+model Assignment {
+  id           Int       @id @default(autoincrement())
+  ticketId     Int
+  userId       Int
+  assignedAt   DateTime  @default(now())
+  unassignedAt DateTime?
+  ticket       Ticket    @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  user         User      @relation(fields: [userId], references: [id])
+}
+model Comment {
+  id        Int      @id @default(autoincrement())
+  ticketId  Int
+  userId    Int?
+  body      String
+  isSystem  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  ticket    Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  user      User?    @relation(fields: [userId], references: [id])
+}
+model StatusHistory {
+  id        Int      @id @default(autoincrement())
+  ticketId  Int
+  oldStatus String
+  newStatus String
+  changedBy Int
+  changedAt DateTime @default(now())
+  ticket    Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [changedBy], references: [id])
+}
+model Label {
+  id      Int      @id @default(autoincrement())
+  name    String   @unique
+  tickets Ticket[]
+}

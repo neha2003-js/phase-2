@@ -1,0 +1,7 @@
+{
+  "name": "ticket-api",
+  "private": true,
+  "scripts": { "dev": "tsx watch src/server.ts", "typecheck": "tsc --noEmit", "seed": "tsx prisma/seed.ts" },
+  "dependencies": { "dotenv": "^16", "express": "^5", "@prisma/client": "^6", "zod": "^3" },
+  "devDependencies": { "@types/express": "^5", "@types/node": "^22", "prisma": "^6", "tsx": "^4", "typescript": "^5" }
+}
