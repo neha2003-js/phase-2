@@ -1,0 +1,7 @@
+{
+  "name": "ticket-api",
+  "private": true,
+  "scripts": { "dev": "tsx watch src/server.ts", "typecheck": "tsc --noEmit" },
+  "dependencies": { "dotenv": "^16", "express": "^5", "pg": "^8", "zod": "^3" },
+  "devDependencies": { "@types/express": "^5", "@types/node": "^22", "@types/pg": "^8", "tsx": "^4", "typescript": "^5" }
+}

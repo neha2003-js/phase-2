@@ -1,0 +1,1 @@
+process.env.DATABASE_URL = 'postgresql://postgres:YOUR_PASSWORD@localhost:5432/support_ticket_test';
